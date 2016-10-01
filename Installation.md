@@ -12,7 +12,7 @@ This package has been tested with **PHP versions 5.5 - 7.0** (basically those th
 }
 ```
 
-If you are running Laravel 5.3, add this line instead:
+If you are running **Laravel 5.3,** add this line instead:
 
 ```
 "require": {

@@ -1,0 +1,1 @@
+Froiden's Laravel Rest API package helps you quickly and easily build REST APIs for your application. However, unlike other API packages out there, this package comes bundled with various advanced API features, like filtering, fields listing, ordering, etc. You have a running API with just a few lines of code in your controller.

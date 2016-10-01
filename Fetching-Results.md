@@ -48,3 +48,33 @@ class User extends ApiModel
     protected $default = ["id", "name", "email"];
 }
 ```
+
+## filters
+
+A filter query. For example:
+
+```
+filters=status eq "active" or (status eq "suspended" and deleted_at eq null)
+```
+
+Following operations are supported:
+
+Operator             | Description           | Example
+-------------------- | --------------------- | -----------------------------------------------------
+Comparison Operators |                       |
+eq                   | Equal                 | city eq 'Redmond'
+ne                   | Not equal             | city ne 'London'
+gt                   | Greater than          | price gt 20
+ge                   | Greater than or equal | price ge 10
+lt                   | Less than             | price lt 20
+le                   | Less than or equal    | price le 100
+lk                   | Like query in MySql   | name lk "sa%"
+Logical Operators    |                       |
+and                  | Logical and           | price le 200 and price gt 3.5
+or                   | Logical or            | price le 3.5 or price gt 200
+not                  | Logical negation      | not price le 3.5
+Grouping Operators   |                       |
+( )                  | Precedence grouping   | (priority eq 1 or city eq 'Redmond') and price gt 100
+
+**Note**: For security reasons, filters on all fields is not enabled by default. You need to specify a list if filterable fields in `$filterable` array of the model.
+

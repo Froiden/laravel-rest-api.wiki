@@ -31,6 +31,6 @@ ApiRoute::group(
 );
 ```
 
-That's it! Your API endpoint `/api/v1/user` will now work. All the REST methods - index, store, show, update and delete - work out of the box.
+That's it! Your API endpoint `/api/v1/user` will now work. All the REST methods - `index`, `store`, `show`, `update` and `delete` - work out of the box.
 
 This is a bare minimum setup. There are various ways you can modify default functionality, which is described in later chapters.

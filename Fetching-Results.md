@@ -88,7 +88,7 @@ order=id,name desc
 
 ## limit
 
-The number of results to return. If not specified, the **defaultLimit **setting from config is taken (plugin default is 10). This should not exceed the value of **maxLimit** in the config (plugin default is 1000).
+The number of results to return. If not specified, the **defaultLimit** setting from config is taken (plugin default is 10). This should not exceed the value of **maxLimit** in the config (plugin default is 1000).
 
 ## offset
 

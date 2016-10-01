@@ -31,6 +31,12 @@ ValidationException      | 422            | 422              | -               |
 RelatedResourceNotFoundException | 422     | 422             | 1010            | Resource in relation not found
 UnauthorizedException    | 403             | 403             | -               | Not authorized to perform this action
 ResourceNotFoundException | 404            | 404             | -               | Requested resource not found
+ApiException             | 400             | 1               | -               | Any unknown exception
+
+## Debugging
+
+If the `APP_DEBUG` environment variable is set to `false`, the response will be in JSON format given above. If it is `true`, usual Laravel error page will be returned.
+
 
 
 

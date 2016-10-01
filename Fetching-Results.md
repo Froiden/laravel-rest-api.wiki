@@ -1,4 +1,4 @@
-This package follows Microsoft Rest API Guidelines, except `fields` parameter, which is inspired from Facebook Graph API.
+This package follows [Microsoft REST API Guidelines](https://github.com/Microsoft/api-guidelines/blob/master/Guidelines.md), except `fields` parameter, which is inspired from Facebook Graph API.
 
 # Parameters
 
@@ -78,3 +78,18 @@ Grouping Operators   |                       |
 
 **Note**: For security reasons, filters on all fields is not enabled by default. You need to specify a list if filterable fields in `$filterable` array of the model.
 
+## order
+
+An ordering query. For example:
+
+```
+order=id,name desc
+```
+
+## limit
+
+The number of results to return. If not specified, the **defaultLimit **setting from config is taken (plugin default is 10). This should not exceed the value of **maxLimit** in the config (plugin default is 1000).
+
+## offset
+
+Position to start fetching results from. Used for pagination.

@@ -24,7 +24,7 @@ Add cross-origin headers to responses, enabling API calls from any domain. It is
 
 #### excludes (default = [_token])
 
-The package supports saving and updating of models out of the box. This feature uses all fields from a request and assumes to be model attributes. If you are sending some fields that are not model attributes, specify them is this list.
+The package supports saving and updating of models out of the box. This feature uses all fields from a request and assumes to be model attributes. If you are sending some fields that are not model attributes, specify them in this list.
 
 #### prefix (default = api)
 

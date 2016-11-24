@@ -12,7 +12,7 @@ ApiRoute::version(["v1", "v2"], function() {
 
 All the routes/route groups within this will belong to API v1 and v2.
 
-If you do not specify versions for a route, its version is set according to **defaultVersion** option in config. It **defaultVersion** is `null`, route is not given any version, else, it is given the **defaultVersion**.
+If you do not specify versions for a route, its version is set according to **defaultVersion** option in config. If **defaultVersion** is `null`, route is not given any version, else, it is given the **defaultVersion**.
 
 ## Resource
 

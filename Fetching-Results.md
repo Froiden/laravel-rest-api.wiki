@@ -76,7 +76,7 @@ not                  | Logical negation      | not price le 3.5
 Grouping Operators   |                       |
 ( )                  | Precedence grouping   | (priority eq 1 or city eq 'Redmond') and price gt 100
 
-**Note**: For security reasons, filters on all fields is not enabled by default. You need to specify a list if filterable fields in `$filterable` array of the model.
+**Note**: For security reasons, filters on all fields is not enabled by default. You need to specify a list of filterable fields in `$filterable` array of the model.
 
 ## order
 

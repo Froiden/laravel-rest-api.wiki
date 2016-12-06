@@ -13,27 +13,27 @@ http://api.example.com/users?fields=id,name,email
 this will return:
 ```JSON
 {
-  "data": [
-	    {
-	        "id": 1,
-	        "name": "John Doe",
-	        "email": "john@example.com"
-	    },
-	    {
-	        "id": 2,
-	        "name": "Emma Watson",
-	        "email": "emma@example.com"
-	    }
+	"data": [
+		{
+			"id": 1,
+			"name": "John Doe",
+			"email": "john@example.com"
+		},
+		{
+			"id": 2,
+			"name": "Emma Watson",
+			"email": "emma@example.com"
+		}
 	],
 	"meta": {
 		"paging": {
-		  "links": {
-		    "next": "http://api.example.com/users?fields=id,name,email&offset=10"
-		  },
-		  "total": 2
+			"links": {
+				"next": "http://api.example.com/users?fields=id,name,email&offset=10"
+			},
+			"total": 2
 		},
 		"time": 0.036
-	}  
+	}
 }
 ```
 The fields in this can be of two types:

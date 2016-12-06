@@ -8,7 +8,7 @@ The plugin allows you to modify results of data fetching requests using various 
 
 A comma separated list of fields that are to be returned in results. For example: 
 ```
-http://api.example.com/users?fields=id,name,email
+http://api.example.com/users?fields=id,name,email,comments{id,text}
 ```
 this will return:
 ```JSON
@@ -17,12 +17,32 @@ this will return:
 		{
 			"id": 1,
 			"name": "John Doe",
-			"email": "john@example.com"
+			"email": "john@example.com",
+			"comments": [
+				{
+					"id": 1,
+					"text": "Lorem ipsum"
+				},
+				{
+					"id": 2,
+					"text": "ipsum Lorem"
+				}
+			]
 		},
 		{
 			"id": 2,
 			"name": "Emma Watson",
-			"email": "emma@example.com"
+			"email": "emma@example.com",
+			"comments": [
+				{
+					"id": 5,
+					"text": "Lorem ipsum"
+				},
+				{
+					"id": 8,
+					"text": "ipsum Lorem"
+				}
+			]
 		}
 	],
 	"meta": {
@@ -36,18 +56,14 @@ this will return:
 	}
 }
 ```
-The fields in this can be of two types:
-* **Model Attributes** - `id`, `name` and `email` are attributes
-* **Relations** - `comments` is a relation (yes, same as the eloquent relations)
+### Model Attributes
+For model attributes, you only need to specify their names. In above example, `id`, `name` and `email` are model attributes.
 
-For model attributes, you simply need to specify names. For relations, there are more options.
-
-### Relations Options
-
-Consider the following example:
+### Relations
+In above example, `comments` is a relation (yes, same as the eloquent relations). For relations, there are more options that can be specified. Consider the following example:
 
 ```
-fields=id,name,comments.limit(10).offset(1).order(chronological){id,text}
+http://api.example.com/users?fields=id,name,comments.limit(10).offset(1).order(chronological){id,text}
 ```
 
 In the above example, you can see various options we can define with a relation:
@@ -57,17 +73,20 @@ In the above example, you can see various options we can define with a relation:
 * **order** - order in which records should be returned. It can have two values - `chronological` and `reverse_chronological`. Default is `reverse_chronological`
 * **list of fields** - curly brackets contains the list of fields to return in the relation objects
 
-***
+**Relations of Relations**: The fields list for a relation cannot contain relations. For example, if `comments` has a relation `user`, then you cannot have `user` in fields list for the relation. You need to specify a new parameter `comments:user` in top fields list.
 
-**Note**: The fields list for a relation cannot contain relations. For example, if `comments` have a relation `user`, then you cannot have `user` in fields list for the relation. You need to specify a new parameter `comments:user` in top fields list:
-
+**Wrong**
 ```
-fields=id,name,comments{id,text},comments:user{id,name}
+http://api.example.com/users?fields=id,name,comments{id,text,**users**}
 ```
 
-***
+**Correct**
+```
+http://api.example.com/users?fields=id,name,comments{id,text},**comments:user{id,name}**
+```
+### Default Fields
 
-**Note**: If you do not specify `fields` parameter, the list of fields given in `$default` array of the model will be used. It contains only id field by default.
+The `fields` parameter is not compulsory. You can specify a list of default fields in `$default` array of your model. If `fields` parameter is not specified, fields in `$default` will be used. For example,
 
 ```PHP
 class User extends ApiModel
@@ -75,6 +94,8 @@ class User extends ApiModel
     protected $default = ["id", "name", "email"];
 }
 ```
+
+Now, `http://api.example.com/users` call (not specifying `fields`) will return `id`, `name` and `email`.
 
 ## filters
 

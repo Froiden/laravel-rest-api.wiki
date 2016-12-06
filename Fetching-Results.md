@@ -1,14 +1,41 @@
-This package follows [Microsoft REST API Guidelines](https://github.com/Microsoft/api-guidelines/blob/master/Guidelines.md), except `fields` parameter, which is inspired from Facebook Graph API.
+This package follows [Microsoft REST API Guidelines](https://github.com/Microsoft/api-guidelines/blob/master/Guidelines.md) and thus all the parameters that can be passed to an API call. However, the `fields` parameter is inspired from Facebook Graph API and is not particularly related to the guidelines.
 
 # Parameters
+
+The plugin allows you to modify results of data fetching requests using various parameters, listed below
 
 ## fields
 
 A comma separated list of fields that are to be returned in results. For example: 
 ```
-fields=id,name,email,comments
+http://api.example.com/users?fields=id,name,email
 ```
-
+this will return:
+```JSON
+{
+  "data": [
+	    {
+	        "id": 1,
+	        "name": "John Doe",
+	        "email": "john@example.com"
+	    },
+	    {
+	        "id": 2,
+	        "name": "Emma Watson",
+	        "email": "emma@example.com"
+	    }
+	],
+	"meta": {
+		"paging": {
+		  "links": {
+		    "next": "http://api.example.com/users?fields=id,name,email&offset=10"
+		  },
+		  "total": 2
+		},
+		"time": 0.036
+	}  
+}
+```
 The fields in this can be of two types:
 * **Model Attributes** - `id`, `name` and `email` are attributes
 * **Relations** - `comments` is a relation (yes, same as the eloquent relations)

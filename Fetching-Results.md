@@ -1,5 +1,3 @@
-This package follows [Microsoft REST API Guidelines](https://github.com/Microsoft/api-guidelines/blob/master/Guidelines.md) and thus all the parameters that can be passed to an API call. However, the `fields` parameter is inspired from Facebook Graph API and is not particularly related to the guidelines.
-
 # 1. Data Fetching
 
 There are 3 endpoints that are used to fetch data in this plugin:
@@ -24,11 +22,13 @@ It is used to fetch a set of relations. For example, call to below endpoint will
 
 # 2. Parameters
 
-The plugin allows you to modify results of data fetching requests using various parameters, listed below
+This package follows [Microsoft REST API Guidelines](https://github.com/Microsoft/api-guidelines/blob/master/Guidelines.md) and thus all the parameters that can be passed to an API call. However, the `fields` parameter is inspired from Facebook Graph API and is not particularly related to the guidelines.
+
+The plugin allows you to modify results of data fetching requests using various parameters.
 
 ## 2.1 fields
 
-A comma separated list of fields that are to be returned in results. For example: 
+A comma separated list of fields that are to be returned in results. It works with `index`, `show` and `relation` requests. For example: 
 ```
 http://api.example.com/users?fields=id,name,email,comments{id,text}
 ```
@@ -123,10 +123,10 @@ Now, `http://api.example.com/users` call (not specifying `fields`) will return `
 
 ## 2.2 filters
 
-A query to filter results. For example:
+A query to filter results. It works with `index` requests. For example:
 
 ```
-filters=status eq "active" or (status eq "suspended" and deleted_at eq null)
+http://api.example.com/users?filters=status eq "active" or (status eq "suspended" and deleted_at eq null)
 ```
 
 Following operations are supported:
@@ -148,20 +148,41 @@ not                  | Logical negation      | not price le 3.5
 Grouping Operators   |                       |
 ( )                  | Precedence grouping   | (priority eq 1 or city eq 'Redmond') and price gt 100
 
-**Note**: For security reasons, filters on all fields is not enabled by default. You need to specify a list of filterable fields in `$filterable` array of the model.
+### 2.2.1 Enabling filtering
 
-## order
+For security reasons, filtering on all fields is not allowed. You need to explicitly specify a list of fields on which filters are allowed to be applied. This is done in `$filterable` array of the eloquent model. For example,
+
+```PHP
+class User extends ApiModel
+{
+    protected $filterable= ["email", "status"];
+}
+```
+
+Now, you can only apply filters on `email` and `status` fields. Applying any filter on any other field will return an error.
+
+## 2.3 order
 
 An ordering query. For example:
 
 ```
-order=id,name desc
+http://api.example.com/users?order=status,name desc
 ```
 
-## limit
+Above call will return results ordered by `status` in ascending order and then by `name` in descending order.
 
-The number of results to return. If not specified, the **defaultLimit** setting from config is taken (plugin default is 10). This should not exceed the value of **maxLimit** in the config (plugin default is 1000).
+## 2.4 limit
 
-## offset
+The number of results to return. If not specified, the **defaultLimit** setting from plugin's config is taken (plugin default is 10). There is also a limit on the maximum results that can be returned. This is specified by **maxLimit** in the config (plugin default is 1000). For example,
+
+```
+http://api.example.com/users?limit=20
+```
+
+## 2.5 offset
 
 Position to start fetching results from. Used for pagination.
+
+```
+http://api.example.com/users?offset=12
+```

@@ -1,6 +1,6 @@
 # Requirements
 
-This package has been tested with **PHP versions 5.5 - 7.0** (basically those that Laravel supports). It has been developed **targeting Laravel 5.x** and tested on Laravel 5.2 and Laravel 5.3.
+This package has been tested with **PHP versions 5.6 - 7.0** (basically those that Laravel supports). It has been developed **targeting Laravel 5.x** and tested on Laravel 5.2 and Laravel 5.3.
 
 # Installation
 
@@ -8,7 +8,7 @@ This package has been tested with **PHP versions 5.5 - 7.0** (basically those th
 
 ```
 "require": {
-    "froiden/laravel-rest-api": "dev-master"
+    "froiden/laravel-rest-api": "dev-5.2"
 }
 ```
 
@@ -16,7 +16,7 @@ If you are running **Laravel 5.3,** add this line instead:
 
 ```
 "require": {
-    "froiden/laravel-rest-api": "dev-laravel5.3"
+    "froiden/laravel-rest-api": "dev-master"
 }
 ```
 

@@ -16,7 +16,7 @@ If you are running **Laravel 5.3,** add this line instead:
 
 ```
 "require": {
-    "froiden/laravel-rest-api": "dev-master"
+    "froiden/laravel-rest-api": "^1.0"
 }
 ```
 

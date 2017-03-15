@@ -8,7 +8,7 @@ This package has been tested with **PHP versions 5.6 - 7.0** (basically those th
 
 ```
 "require": {
-    "froiden/laravel-rest-api": "dev-5.2"
+    "froiden/laravel-rest-api": "^0.0"
 }
 ```
 

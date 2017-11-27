@@ -4,11 +4,19 @@ This package has been tested with **PHP versions 5.6 - 7.0** (basically those th
 
 # Installation
 
-1)  Add this line to your composer.json, if you are running **Laravel 5.2 or lower**:
+1)  If you are running **Laravel 5.5** add this line to `composer.json`:
 
 ```
 "require": {
-    "froiden/laravel-rest-api": "^0.0"
+    "froiden/laravel-rest-api": "^3.0"
+}
+```
+
+If you are running **Laravel 5.4** add this line instead:
+
+```
+"require": {
+    "froiden/laravel-rest-api": "^2.0"
 }
 ```
 
@@ -17,6 +25,14 @@ If you are running **Laravel 5.3** add this line instead:
 ```
 "require": {
     "froiden/laravel-rest-api": "^1.0"
+}
+```
+
+If you are running **Laravel 5.2 or lower**:
+
+```
+"require": {
+    "froiden/laravel-rest-api": "^0.0"
 }
 ```
 

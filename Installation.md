@@ -4,7 +4,7 @@ This package has been tested with **PHP versions 5.6 - 7.0** (basically those th
 
 # Installation
 
-1)  If you are running **Laravel 5.6** add this line to `composer.json`:
+1)  If you are running **Laravel 5.6 or above** add this line to `composer.json`:
 
 ```
 "require": {

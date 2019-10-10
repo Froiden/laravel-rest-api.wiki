@@ -12,7 +12,7 @@ This package has been tested with **PHP versions 5.6 - 7.0** (basically those th
 }
 ```
 
-2)  If you are running **Laravel 5.6 or 5.7** add this line to `composer.json`:
+ If you are running **Laravel 5.6 or 5.7** add this line to `composer.json`:
 
 ```
 "require": {
@@ -20,7 +20,7 @@ This package has been tested with **PHP versions 5.6 - 7.0** (basically those th
 }
 ```
 
-3)  If you are running **Laravel 5.5** add this line to `composer.json`:
+If you are running **Laravel 5.5** add this line to `composer.json`:
 
 ```
 "require": {
@@ -28,7 +28,7 @@ This package has been tested with **PHP versions 5.6 - 7.0** (basically those th
 }
 ```
 
-4) If you are running **Laravel 5.4** add this line instead:
+If you are running **Laravel 5.4** add this line instead:
 
 ```
 "require": {
@@ -36,7 +36,7 @@ This package has been tested with **PHP versions 5.6 - 7.0** (basically those th
 }
 ```
 
-5) If you are running **Laravel 5.3** add this line instead:
+If you are running **Laravel 5.3** add this line instead:
 
 ```
 "require": {

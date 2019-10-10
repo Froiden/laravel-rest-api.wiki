@@ -12,7 +12,7 @@ This package has been tested with **PHP versions 5.6 - 7.0** (basically those th
 }
 ```
 
-2)  If you are running **Laravel 5.6 or 5.7 add this line to `composer.json`:
+2)  If you are running **Laravel 5.6 or 5.7** add this line to `composer.json`:
 
 ```
 "require": {

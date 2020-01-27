@@ -3,8 +3,15 @@
 This package has been tested with **PHP versions 5.6 - 7.0** (basically those that Laravel supports). It has been developed **targeting Laravel 5.x** and tested on Laravel 5.2 and Laravel 5.3. **Laravel 5.4 version is under development**.
 
 # Installation
+1)  If you are running **Laravel 6 or above** add this line to `composer.json`:
 
-1)  If you are running **Laravel 5.8 or above** add this line to `composer.json`:
+```
+"require": {
+    "froiden/laravel-rest-api": "^6.0"
+}
+```
+
+2)  If you are running **Laravel 5.8 or above but below laravel 6** add this line to `composer.json`:
 
 ```
 "require": {
@@ -12,7 +19,7 @@ This package has been tested with **PHP versions 5.6 - 7.0** (basically those th
 }
 ```
 
- If you are running **Laravel 5.6 or 5.7** add this line to `composer.json`:
+3) If you are running **Laravel 5.6 or 5.7** add this line to `composer.json`:
 
 ```
 "require": {
@@ -20,7 +27,7 @@ This package has been tested with **PHP versions 5.6 - 7.0** (basically those th
 }
 ```
 
-If you are running **Laravel 5.5** add this line to `composer.json`:
+4) If you are running **Laravel 5.5** add this line to `composer.json`:
 
 ```
 "require": {
@@ -28,7 +35,7 @@ If you are running **Laravel 5.5** add this line to `composer.json`:
 }
 ```
 
-If you are running **Laravel 5.4** add this line instead:
+5) If you are running **Laravel 5.4** add this line instead:
 
 ```
 "require": {
@@ -36,7 +43,7 @@ If you are running **Laravel 5.4** add this line instead:
 }
 ```
 
-If you are running **Laravel 5.3** add this line instead:
+6) If you are running **Laravel 5.3** add this line instead:
 
 ```
 "require": {
@@ -44,7 +51,7 @@ If you are running **Laravel 5.3** add this line instead:
 }
 ```
 
-If you are running **Laravel 5.2 or lower**:
+7) If you are running **Laravel 5.2 or lower**:
 
 ```
 "require": {

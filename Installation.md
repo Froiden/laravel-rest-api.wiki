@@ -1,9 +1,26 @@
 # Requirements
 
-This package has been tested with **PHP versions 5.6 - 7.0** (basically those that Laravel supports). It has been developed **targeting Laravel 5.x** and tested on Laravel 5.2 and Laravel 5.3. **Laravel 6 version is the latest version**.
+This package has been tested with **PHP versions 5.6 - 8.0** (basically those that Laravel supports). It has been developed **targeting Laravel 5.x**, Laravel 6.*, Laravel 7.*, Laravel 8.* and tested on Laravel 7.* and Laravel 8.*. **Laravel 8 version is the latest version**.
 
 # Installation
-1)  If you are running **Laravel 6 or above** add this line to `composer.json`:
+
+1)  If you are running **Laravel 8 or above** add this line to `composer.json`:
+
+```
+"require": {
+    "froiden/laravel-rest-api": "^8.0"
+}
+```
+2)  If you are running **Laravel 7 or above** add this line to `composer.json`:
+
+```
+"require": {
+    "froiden/laravel-rest-api": "^7.0"
+}
+```
+
+
+3)  If you are running **Laravel 6 or above** add this line to `composer.json`:
 
 ```
 "require": {
@@ -11,7 +28,7 @@ This package has been tested with **PHP versions 5.6 - 7.0** (basically those th
 }
 ```
 
-2)  If you are running **Laravel 5.8 or above but below laravel 6** add this line to `composer.json`:
+4)  If you are running **Laravel 5.8 or above but below laravel 6** add this line to `composer.json`:
 
 ```
 "require": {
@@ -19,7 +36,7 @@ This package has been tested with **PHP versions 5.6 - 7.0** (basically those th
 }
 ```
 
-3) If you are running **Laravel 5.6 or 5.7** add this line to `composer.json`:
+5) If you are running **Laravel 5.6 or 5.7** add this line to `composer.json`:
 
 ```
 "require": {
@@ -27,7 +44,7 @@ This package has been tested with **PHP versions 5.6 - 7.0** (basically those th
 }
 ```
 
-4) If you are running **Laravel 5.5** add this line to `composer.json`:
+6) If you are running **Laravel 5.5** add this line to `composer.json`:
 
 ```
 "require": {
@@ -35,7 +52,7 @@ This package has been tested with **PHP versions 5.6 - 7.0** (basically those th
 }
 ```
 
-5) If you are running **Laravel 5.4** add this line instead:
+7) If you are running **Laravel 5.4** add this line instead:
 
 ```
 "require": {
@@ -43,7 +60,7 @@ This package has been tested with **PHP versions 5.6 - 7.0** (basically those th
 }
 ```
 
-6) If you are running **Laravel 5.3** add this line instead:
+8) If you are running **Laravel 5.3** add this line instead:
 
 ```
 "require": {
@@ -51,7 +68,7 @@ This package has been tested with **PHP versions 5.6 - 7.0** (basically those th
 }
 ```
 
-7) If you are running **Laravel 5.2 or lower**:
+8) If you are running **Laravel 5.2 or lower**:
 
 ```
 "require": {
